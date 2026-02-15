@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>HANZZ TKA TRYOUT - SOAL LENGKAP</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        /* LOGIN PAGE */
+        .login-container {
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            padding: 50px 40px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .welcome-box {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 20px rgba(37,99,235,0.3);
+        }
+        .login-container h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .login-container h1 span {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .login-container .sub {
+            color: #64748b;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .token-box {
+            background: #f1f5f9;
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px dashed #94a3b8;
+        }
+        .token-label {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .token-value {
+            font-family: monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: #2563eb;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 60px;
+            border: 2px solid #cbd5e1;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+        .input-group {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            outline: none;
+            transition: 0.15s;
+            background: white;
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.2);
+        }
+        .gender-group {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+            padding: 10px 0;
+        }
+        .gender-group label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            color: #334155;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .gender-group input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #2563eb;
+        }
+        .tanggal-lahir {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .tanggal-lahir select {
+            flex: 1;
+            min-width: 100px;
+        }
+        .btn-login {
+            background: #2563eb;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 70px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #1e40af;
+            transition: 0.1s;
+            margin-top: 15px;
+        }
+        .btn-login:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #1e40af;
+        }
+        .error-message {
+            color: #ef4444;
+            font-size: 1rem;
+            margin-top: 15px;
+            min-height: 20px;
+            text-align: center;
+        }
+        /* HOME PAGE */
+        .home-container {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            padding: 50px 40px;
+            text-align: center;
+            display: none;
+        }
+        .home-container h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 15px;
+        }
+        .home-container h1 span {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .home-container .sub {
+            color: #64748b;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 25px;
+        }
+        .card-grid {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .home-card {
+            background: #f8fafc;
+            width: 280px;
+            padding: 40px 25px;
+            border-radius: 28px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            cursor: pointer;
+            transition: all 0.25s;
+            border: 2px solid transparent;
+        }
+        .home-card:hover {
+            border-color: #2563eb;
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(37,99,235,0.1);
+        }
+        .home-card i {
+            font-size: 4rem;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        .home-card h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .home-card p {
+            color: #475569;
+            font-size: 1.1rem;
+            margin-top: 12px;
+        }
+        /* MODAL SIAP */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-card {
+            background: white;
+            max-width: 450px;
+            width: 90%;
+            border-radius: 40px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+        .modal-card i {
+            font-size: 4rem;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+        .modal-card h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 15px;
+        }
+        .modal-card p {
+            font-size: 1.2rem;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+        .modal-btn {
+            background: #10b981;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            padding: 16px 30px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #059669;
+            transition: 0.1s;
+            width: 100%;
+        }
+        .modal-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #059669;
+        }
+        /* MODAL SELESAI */
+        #modalSelesai .modal-card i {
+            color: #f59e0b;
+        }
+        #modalSelesai .modal-btn {
+            background: #f59e0b;
+            box-shadow: 0 6px 0 #d97706;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        .modal-actions .modal-btn {
+            width: auto;
+            padding: 14px 30px;
+            font-size: 1.3rem;
+        }
+        .modal-actions .modal-btn.secondary {
+            background: #94a3b8;
+            box-shadow: 0 6px 0 #64748b;
+        }
+        /* SOAL PAGE */
+        .soal-page {
+            display: none;
+        }
+        .header-card {
+            background: white;
+            border-radius: 24px;
+            padding: 22px 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 10px solid #2563eb;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .header-card h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .header-card h2 i {
+            color: #2563eb;
+            font-size: 2.2rem;
+        }
+        .user-info {
+            background: #f1f5f9;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            color: #1e293b;
+            border: 2px solid #cbd5e1;
+        }
+        .timer {
+            background: #f1f5f9;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f172a;
+            border: 2px solid #cbd5e1;
+            letter-spacing: 1px;
+        }
+        .soal-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        .soal-card {
+            background: white;
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e9eef3;
+        }
+        .soal-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        .soal-nomor {
+            background: #2563eb;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 12px rgba(37,99,235,0.25);
+        }
+        .soal-tipe {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .soal-gambar {
+            margin: 15px 0 20px;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 2px dashed #cbd5e1;
+            color: #334155;
+            font-size: 1.1rem;
+        }
+        .soal-gambar i {
+            font-size: 3.5rem;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        .soal-gambar img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+        .soal-teks {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: #1e293b;
+            margin: 15px 0 25px;
+            white-space: pre-line;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 18px;
+            border-left: 6px solid #2563eb;
+        }
+        .opsi {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .opsi-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: #f9fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            padding: 14px 22px;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 1.05rem;
+        }
+        .opsi-item:hover {
+            background: #eff6ff;
+            border-color: #2563eb;
+        }
+        .opsi-item input {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #2563eb;
+        }
+        .opsi-item label {
+            flex: 1;
+            font-size: 1.05rem;
+            cursor: pointer;
+            color: #1e293b;
+            font-weight: 500;
+        }
+        .btn-submit {
+            background: #10b981;
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 600;
+            padding: 18px 35px;
+            border: none;
+            border-radius: 70px;
+            width: 100%;
+            max-width: 400px;
+            margin: 35px auto 0;
+            display: block;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #059669;
+            transition: 0.1s;
+        }
+        .btn-submit:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #059669;
+        }
+        .btn-submit:disabled {
+            opacity: 0.5;
+            transform: none;
+            box-shadow: 0 8px 0 #059669;
+            pointer-events: none;
+        }
+        /* Hasil panel */
+        .hasil-panel {
+            background: white;
+            border-radius: 32px;
+            padding: 35px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-top: 30px;
+        }
+        .nilai-box {
+            background: #f1f5f9;
+            padding: 20px 35px;
+            border-radius: 70px;
+            font-size: 2rem;
+            font-weight: 700;
+            display: inline-block;
+            color: #0f172a;
+            border: 2px solid #cbd5e1;
+        }
+        .key-area {
+            background: #f1f5f9;
+            border-radius: 35px;
+            padding: 30px;
+            margin: 25px 0;
+            border: 2px dashed #94a3b8;
+        }
+        .key-string {
+            font-family: monospace;
+            font-size: 2.2rem;
+            background: white;
+            padding: 12px 30px;
+            border-radius: 60px;
+            display: inline-block;
+            letter-spacing: 4px;
+            border: 2px solid #94a3b8;
+            color: #0f172a;
+            margin: 10px 0;
+            word-break: break-all;
+        }
+        .exit-form {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            background: #f1f5f9;
+            padding: 25px;
+            border-radius: 60px;
+        }
+        .exit-form input {
+            flex: 2;
+            min-width: 250px;
+            background: white;
+            border: 2px solid #cbd5e1;
+            padding: 16px 25px;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            color: #0f172a;
+            text-align: center;
+            font-family: monospace;
+            outline: none;
+        }
+        .exit-form button {
+            flex: 1;
+            background: #ef4444;
+            border: none;
+            padding: 16px 25px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.4rem;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b91c1c;
+            border: 1px solid #fecaca;
+        }
+        .exit-form button:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b91c1c;
+        }
+        .peringatan {
+            color: #475569;
+            font-size: 1rem;
+            margin-top: 20px;
+            text-align: center;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #64748b;
+            font-size: 1rem;
+        }
+        .soal-wrapper::-webkit-scrollbar {
+            width: 8px;
+        }
+        .soal-wrapper::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        @media (max-width: 600px) {
+            .login-container { padding: 30px 20px; }
+            .welcome-box { font-size: 1.4rem; padding: 15px; }
+            .token-value { font-size: 1.8rem; letter-spacing: 4px; }
+            .gender-group { flex-direction: column; align-items: flex-start; gap: 10px; }
+            .tanggal-lahir select { min-width: 80px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HALAMAN LOGIN -->
+    <div id="loginPage" class="login-container">
+        <div class="welcome-box">
+            SELAMAT DATANG DI PORTAL TRYOUT TKA BY HANZZ
+        </div>
+        <h1><span>HANZZ</span> TKA TRYOUT</h1>
+        <div class="sub">Masukkan token dan data diri untuk memulai</div>
+        <div class="token-box">
+            <div class="token-label">Token Akses</div>
+            <div class="token-value" id="tokenDisplay">ABCD12</div>
+        </div>
+        <div class="input-group">
+            <label>Masukkan Token</label>
+            <input type="text" id="tokenInput" placeholder="Salin token di atas" autocomplete="off">
+        </div>
+        <div class="input-group">
+            <label>Nama Lengkap</label>
+            <input type="text" id="namaInput" placeholder="Masukkan nama Anda" autocomplete="off">
+        </div>
+        <div class="input-group">
+            <label>Jenis Kelamin</label>
+            <div class="gender-group">
+                <label><input type="radio" name="gender" value="Laki-laki" checked> Laki-laki</label>
+                <label><input type="radio" name="gender" value="Perempuan"> Perempuan</label>
+            </div>
+        </div>
+        <div class="input-group">
+            <label>Tanggal Lahir</label>
+            <div class="tanggal-lahir">
+                <select id="tgl" required>
+                    <option value="">Tanggal</option>
+                </select>
+                <select id="bln" required>
+                    <option value="">Bulan</option>
+                </select>
+                <select id="thn" required>
+                    <option value="">Tahun</option>
+                </select>
+            </div>
+        </div>
+        <button class="btn-login" id="btnLogin">MASUK</button>
+        <div class="error-message" id="loginError"></div>
+    </div>
+
+    <!-- HALAMAN HOME (setelah login) -->
+    <div id="homePage" class="home-container">
+        <h1><span>HANZZ</span> TKA TRYOUT</h1>
+        <div class="sub">Selamat datang, <span id="namaDisplay">User</span>! Pilih mata pelajaran untuk memulai ujian (durasi 90 menit)</div>
+        <div class="card-grid">
+            <div class="home-card" id="btnIndo">
+                <i class="fas fa-book-open"></i>
+                <h2>B.INDO</h2>
+                <p>30 soal • PG, PGK, B/S</p>
+            </div>
+            <div class="home-card" id="btnMat">
+                <i class="fas fa-calculator"></i>
+                <h2>MATEMATIKA</h2>
+                <p>30 soal • PG, PGK, B/S</p>
+            </div>
+        </div>
+        <footer>© HANZZ SECURE • pilih mapel untuk memulai</footer>
+    </div>
+
+    <!-- MODAL KONFIRMASI SIAP UJIAN -->
+    <div id="modalSiap" class="modal-overlay">
+        <div class="modal-card">
+            <i class="fas fa-praying-hands"></i>
+            <h3>Apakah Anda Siap?</h3>
+            <p>Berdoa terlebih dahulu sebelum memulai ujian. Setelah tombol ditekan, browser akan terkunci dan masuk mode fullscreen. Jawaban akan direset jika Anda keluar paksa.</p>
+            <button class="modal-btn" id="btnMulaiUjian">🔒 Mulai & Kunci Browser</button>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI SELESAI TRYOUT -->
+    <div id="modalSelesai" class="modal-overlay">
+        <div class="modal-card">
+            <i class="fas fa-question-circle"></i>
+            <h3>Yakin ingin menyelesaikan?</h3>
+            <p>Pastikan semua jawaban sudah final. Anda tidak dapat mengubahnya setelah ini.</p>
+            <div class="modal-actions">
+                <button class="modal-btn secondary" id="batalSelesai">Batal</button>
+                <button class="modal-btn" id="konfirmasiSelesai">Ya, Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN SOAL B.INDONESIA -->
+    <div id="indoPage" class="soal-page">
+        <div class="header-card">
+            <h2><i class="fas fa-book-open"></i> Bahasa Indonesia</h2>
+            <div class="user-info" id="indoUser">User</div>
+            <div class="timer" id="indoTimer">01:30:00</div>
+        </div>
+        <div class="soal-wrapper" id="indoSoalContainer"></div>
+        <button class="btn-submit" id="submitIndo">Selesai & Lihat Hasil</button>
+        <div id="indoHasil" class="hasil-panel" style="display: none;"></div>
+    </div>
+
+    <!-- HALAMAN SOAL MATEMATIKA -->
+    <div id="matPage" class="soal-page">
+        <div class="header-card">
+            <h2><i class="fas fa-calculator"></i> Matematika</h2>
+            <div class="user-info" id="matUser">User</div>
+            <div class="timer" id="matTimer">01:30:00</div>
+        </div>
+        <div class="soal-wrapper" id="matSoalContainer"></div>
+        <button class="btn-submit" id="submitMat">Selesai & Lihat Hasil</button>
+        <div id="matHasil" class="hasil-panel" style="display: none;"></div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ====================  DATA SOAL BAHASA INDONESIA (30 soal unik dari berbagai sumber) ====================
+    const soalIndo = [
+        // Soal 1-10: Pilihan Ganda (PG)
+        { tipe: 'pg', teks: 'Urutan yang benar untuk laporan aktivitas adalah …\n(4) Menyusun laporan hasil penelitian\n(2) Menentukan topik penelitian\n(3) Mengumpulkan data\n(1) Membuat kesimpulan\nA. (4), (2), (3), (1)\nB. (2), (4), (1), (3)\nC. (4), (2), (1), (3)\nD. (2), (4), (3), (1)', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'A', gambar: '<i class="fas fa-clipboard-list"></i><br>Laporan aktivitas' },
+        { tipe: 'pg', teks: 'Pak Hendra memberikan tugas kepada siswa kelas IX untuk melakukan penelitian tentang kandungan vitamin yang terdapat pada buah-buahan. Setiap siswa harus melakukan eksperimen tentang kandungan vitamin yang terdapat pada buah-buahan seperti rambutan, mangga, jeruk, dan lainnya. Tujuan penelitian tersebut adalah ....\nA. mengetahui kandungan vitamin pada buah-buahan\nB. merasakan rasa buah-buahan\nC. syarat penilaian akhir semester\nD. membeli buah-buahan', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'A', gambar: '<i class="fas fa-flask"></i><br>Penelitian' },
+        { tipe: 'pg', teks: 'Para orang tua memberikan ... kepada anak-anaknya agar menjadi anak yang berguna bagi bangsa dan negara, demikian pula para guru di sekolah memberikan ... agar siswa siswinya mau belajar supaya bisa lulus SNMPTN.\nUntuk mengisi bagian yang rumpang menggunakan kata baku yaitu ....\nA. nasihat, motipasi\nB. nasehat, motipasi\nC. nasehat, motivasi\nD. nasihat, motivasi', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'D', gambar: '<i class="fas fa-book-open"></i><br>Kata baku' },
+        { tipe: 'pg', teks: 'Bacalah pengumuman penerimaan tenaga kerja berikut!\nPENGUMUMAN\nPT Indo Garmen membutuhkan segera seorang sekretaris, maksimal 30 tahun, pendidikan minimal S1, diutamakan berpengalaman. Lamaran dikirim ke alamat kami jalan Aceh 124, Bandung.\nBerdasarkan pengumuman di atas, kalimat pembuka surat lamaran pekerjaan yang tepat adalah ...\nA. Sesuai pengumuman PT Indo Garmen yang beralamat di Jalan Aceh 124 membutuhkan segera tenaga sekretaris, dengan ini, saya ingin mengajukan lamaran pekerjaan pada perusahaan Bapak.\nB. Sehubungan dengan pengumuman bahwa PT Indo Garmen yang beralamat di Jalan Aceh 124 membutuhkan segera tenaga sekretaris, dengan ini, saya ingin mengajukan lamaran.\nC. Setelah ada pengumuman bahwa PT Indo Garmen yang beralamat di Jalan Aceh 124 membutuhkan segera tenaga sekretaris, maka ....\nD. Berdasarkan pengumuman PT Indo Garmen yang beralamat di Jalan Aceh 124 Bandung membutuhkan segera tenaga sekretaris, S1, dan sudah berpengalaman. Dengan ini, saya mengajukan lamaran pekerjaan pada perusahaan Bapak.', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'D', gambar: '<i class="fas fa-envelope"></i><br>Surat lamaran' },
+        { tipe: 'pg', teks: 'Perhatikan kalimat di bawah ini!\nBesar harapan saya untuk bisa bergabung dengan perusahaan yang Bapak pimpin. Untuk itu, saya sangat mengharapkan berita dari Bapak.\nKalimat di atas merupakan bagian dari ....\nA. pembuka surat lamaran pekerjaan\nB. isi surat lamaran pekerjaan\nC. balasan surat lamaran pekerjaan\nD. penutup surat lamaran pekerjaan', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'D', gambar: '<i class="fas fa-file-signature"></i><br>Penutup surat' },
+        { tipe: 'pg', teks: 'Perhatikan kalimat di bawah ini!\nBerdasarkan surat lamaran pekerjaan yang Saudara kirim, kami beritahukan bahwa Saudara diterima untuk bergabung dengan perusahaan kami.\nKalimat di atas merupakan bagian dari ....\nA. pembuka surat balasan pekerjaan\nB. balasan surat lamaran pekerjaan\nC. penutup surat balasan pekerjaan\nD. isi balasan surat lamaran pekerjaan', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'D', gambar: '<i class="fas fa-reply"></i><br>Balasan surat' },
+        { tipe: 'pg', teks: 'Penulisan alamat surat yang tepat adalah ....\nA. Yth. Agus Mulyadi, Jalan W. R. Supratman 63, Bandung\nB. Kepada: Yth. Agus Mulyadi, Jl. W. R. Supratman 63, Bandung\nC. Kepada Yth: Agus Mulyadi, Jl. W. R. Supratman 63, Bandung.\nD. Kepada Yth. Agus Mulyadi, Jl. W. R. Supratman 63, Bandung.', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'D', gambar: '<i class="fas fa-map-marker-alt"></i><br>Alamat surat' },
+        { tipe: 'pg', teks: 'Perhatikan penggalan novel berikut!\nLaki-laki tua itu menatap wajah Andi yang polos dan jujur dengan perasaan menahan iba. Sekilas, terlintas rasa haru di wajah guru itu. Ada sesuatu yang menyelinap dengan tiba-tiba ke dalam nurani manusiawinya. Ia menghindar dari tatapan Andi dengan berpaling. Laki-laki itu menoleh ke luar jendela. Ia memandang jauh ....\nUnsur intrinsik yang menonjol dari penggalan novel di atas adalah ....\nA. alur\nB. latar\nC. amanat\nD. penokohan', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'D', gambar: '<i class="fas fa-user"></i><br>Penokohan' },
+        { tipe: 'pg', teks: 'Cermatilah kutipan surat lamaran pekerjaan berikut!\nDengan hormat,\nSaya, Givani, adalah Master Ekonomi Jurusan Manajemen Pemasaran. Saya ingin bergabung dengan perusahaan Bapak untuk menjadi direktur pemasaran cabang Bandung.\nBerdasarkan isinya, surat lamaran pekerjaan di atas ditulis berdasarkan ....\nA. iklan di koran\nB. pengumuman\nC. inisiatif sendiri\nD. panggilan', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'C', gambar: '<i class="fas fa-user-edit"></i><br>Inisiatif' },
+        { tipe: 'pg', teks: '"Dia selalu rajin belajar di rumah" merupakan contoh kalimat ....\nA. Aktif\nB. Pasif\nC. Verbal\nD. Nominal', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'A', gambar: '<i class="fas fa-running"></i><br>Kalimat aktif' },
+        // Soal 11-20: Pilihan Ganda Kompleks (PGK)
+        { tipe: 'pgk', teks: 'Bacalah teks berikut dengan saksama!\nLarutan adalah campuran homogen antarzat terlarut dengan pelarut. Larutan homogen tidak menampakkan bidang batas (satu fase) antara pelarut dengan zat terlarut. Contoh larutan garam dapur, larutan asam cuka, larutan air kapur, dll.\nDalam teks laporan percobaan, kutipan teks tersebut merupakan bagian…. (pilih semua yang tepat)\nA. kajian teori\nB. tujuan\nC. pembahasan\nD. hasil', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['A','C'], gambar: '<i class="fas fa-flask"></i><br>Laporan percobaan' },
+        { tipe: 'pgk', teks: 'Kegiatan uji coba zat makanan ini adalah agar kita dapat mengidentifikasi zat makanan yang terdapat di dalam berbagai bahan makanan yang telah ditentukan.\nDalam teks laporan percobaan, kutipan teks tersebut merupakan bagian…. (pilih semua yang tepat)\nA. kajian teori\nB. pembahasan\nC. tujuan\nD. simpulan', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['C'], gambar: '<i class="fas fa-bullseye"></i><br>Tujuan' },
+        { tipe: 'pgk', teks: 'Karbohidrat yang penting dalam ilmu gizi dibagi dua golongan yaitu karbohidrat sederhana dan karbohidrat kompleks. Karbohidrat sederhana merupakan karbohidrat yang banyak mengandung gula. Karbohidrat sederhana terdiri atas monosakarida, disakarida, gula alkohol, dan oligosakarida. Sedangkan karbohidrat kompleks merupakan karbohidrat yang banyak mengandung serat.\nGagasan utama paragraf tersebut adalah …. (pilih semua yang tepat)\nA. Karbohidrat sangat penting dalam ilmu gizi\nB. Karbohidrat dibagi dalam dua golongan\nC. Karbohidrat sangat dibutuhkan oleh tubuh\nD. Karbohidrat banyak mengandung serat', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['A'], gambar: '<i class="fas fa-bread-slice"></i><br>Karbohidrat' },
+        { tipe: 'pgk', teks: 'Berdasarkan ikatan kimianya, asam lemak dibedakan menjadi dua. Pertama, asam lemak jenuh tubuh dan bersifat nonesensial karena dapat disintesis oleh tubuh dan umumnya berwujud padat pada suhu kamar. Asam lemak jenuh berasal dari lemak hewani, misalnya mentega dan gajih. Kedua, asam lemak tidak jenuh bersifat esensial karena tidak dapat disintesis oleh tubuh dan umumnya berwujud cair pada suhu kamar. Asam lemak tidak jenuh berasal dari lemak nabati, misalnya minyak goreng, minyak kedelai, dan minyak jagung.\nBerikut ini informasi yang disampaikan dalam teks tersebut, kecuali …. (pilih semua yang TIDAK sesuai)\nA. Asam lemak dibedakan menjadi dua yaitu asam lemak jenuh dan asam lemak tak jenuh.\nB. Minyak goreng, minyak kedelai, dan minyak jagung merupakan asam lemak tak jenuh.\nC. Asam lemak jenuh umumnya berwujud padat pada suhu kamar, sedangkan asam lemak tak jenuh berwujud cair pada suhu kamar.\nD. Asam lemak jenuh tubuh bersifat nonesensial karena tidak dapat disintesis oleh tubuh, sedangkan asam lemak tidak jenuh bersifat esensial karena dapat disintesis oleh tubuh.', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['D'], gambar: '<i class="fas fa-oil-can"></i><br>Asam lemak' },
+        { tipe: 'pgk', teks: 'Limbah atau hasil buangan kapal sering menimbulkan masalah yang sangat serius bagi biota laut, belum lagi ulah penumpang yang membuang sampah sembarangan ke laut. Mereka tidak menghiraukan pengaruh sampah-sampah dan gas buang tersebut terhadap kehidupan di laut. Padahal mereka tahu bahwa laut juga merupakan sumber penghidupan nelayan. Ikan, terumbu karang, dan biota laut lainnya akan pergi ke laut yang lebih dalam. Lebih parah lagi ada beberapa yang mati karena pencemaran laut tersebut.\nSimpulan isi teks tersebut adalah …. (pilih semua yang tepat)\nA. Limbah dan sampah yang dibuang ke laut sering menimbulkan masalah yang sangat serius bagi biota laut.\nB. Limbah dan sampah yang dibuang ke laut akan mencemari laut yang menjadi sumber penghidupan nelayan.\nC. Para penumpang tidak menghiraukan pengaruh sampah terhadap kehidupan biota laut.\nD. Air laut yang tercemar tidak dapat digunakan sebagai tempat ikan dan terumbu karang.', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['A','B'], gambar: '<i class="fas fa-water"></i><br>Pencemaran laut' },
+        { tipe: 'pgk', teks: 'Tumbuhan mikrokospis yang hidup melayang atau mengapung di air dan memiliki gerak yang terbatas adalah ….\nA. fitoplankton\nB. plankton\nC. diatom\nD. konsumen primer', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['A'], gambar: '<i class="fas fa-seedling"></i><br>Plankton' },
+        { tipe: 'pgk', teks: 'Perhatikan kalimat – kalimat berikut!\n1. Mencelupkan alat uji elektronik pada garam dapur.\n2. Melakukan hal yang sama untuk larutan lainnya. Setiap akan digunakan, elektroda dicuci dulu.\n3. Menyediakan berbagai larutan yang akan diuji, yaitu larutan garam, gula, cuka, natrium hidroksida, asam klorida, amoniak, air, dan jeruk nipis ke dalam gelas kimia dengan volume yang sama.\n4. Mengamati lampu dan keadaan larutan di sekitar elektroda karbon, dicatat dalam tabel pengamatan.\nSusunan langkah-langkah percobaan yang tepat adalah ….\nA. 4 – 3 – 2 – 1\nB. 3 – 1 – 4 – 2\nC. 1 – 3 – 2 – 4\nD. 3 – 4 – 1 – 2', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['A'], gambar: '<i class="fas fa-list-ol"></i><br>Langkah percobaan' },
+        { tipe: 'pgk', teks: 'Apa yang ada di dalam benak anda … mendengar kata tikus? Tiap orang mempunyai jawaban sendiri, … sebagian besar bisa dikatakan akan mengkaitkannya … penyakit dan kotoran.\nKata tugas yang tepat untuk melengkapi paragraf tersebut adalah ….\nA. saat – sehingga - tetapi\nB. waktu - namun - pada\nC. saat - tetapi - dengan\nD. ketika – sehingga – dengan', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['C'], gambar: '<i class="fas fa-rat"></i><br>Tikus' },
+        { tipe: 'pgk', teks: 'Penulisan ejaan yang tidak tepat adalah kata ….\nA. benak, anda\nB. anda, mempunyai\nC. benak, mempunyai\nD. anda, mengkaitkannya', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['D'], gambar: '<i class="fas fa-spell-check"></i><br>Ejaan' },
+        { tipe: 'pgk', teks: 'Makanan yang masuk ke dalam tubuh akan diproses melalui sistim pencernaan yang dipecah menjadi molekul sederhana melalui dua cara, yaitu secara mekanis dan kimiawi. Cara mekanis melibatkan pergerakan otot, misalnya melalui mulut (gigi) dan gerak peristaltik. Cara kimiawi dilakukan oleh ensim pencernaan dan diproses di dalam mulut dan lambung.\nKata tidak baku dalam teks tersebut adalah…..\nA. sistim, molekul\nB. sistem, mekanis\nC. mekanis, kimiawi\nD. sistim, ensim', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['D'], gambar: '<i class="fas fa-stomach"></i><br>Pencernaan' },
+        // Soal 21-30: Benar/Salah (BS)
+        { tipe: 'bs', teks: 'Dengan kemajuan teknologi, tentu saja kita mendapatkan banyak kemudahan dalam melakukan kegiatan. Dengan bahasa sederhana, segala aktivitas dapat dilakukan dengan menekan atau memutar tombol. Sebagai contoh, untuk menanak nasi, sudah ada peralatan yang disebut rice cooker atau magic com. Untuk berkomunikasi, sudah ada telepon genggam atau handphone. Untuk mencari informasi secara cepat, sudah ada internet. Masih banyak lagi teknologi canggih dalam kehidupan kita.\nHal yang disampaikan dalam kutipan pidato tersebut adalah cara menggunakan teknologi secara sehat. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: false, gambar: '<i class="fas fa-microchip"></i><br>Teknologi' },
+        { tipe: 'bs', teks: 'Kesehatan merupakan harta yang sangat mahal. Bahkan lebih mahal daripada emas permata. Sudah selayaknya kita harus bersyukur dikaruniai kesehatan. Bayangkan jika kita sakit, berapa pun harta yang kita miliki tidak dapat kita nikmati. Makan terasa tidak enak, tidur terasa tidak nyenyak. Kita tidak dapat bepergian dengan leluasa karena harus terbaring sakit di rumah sakit.\nGagasan pokok teks pidato tersebut adalah "Kesehatan merupakan harta yang sangat mahal harganya." (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-heartbeat"></i><br>Kesehatan' },
+        { tipe: 'bs', teks: 'Ungkapan "Air susu dibalas dengan air tuba" memiliki makna memberikan yang sepadan. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: false, gambar: '<i class="fas fa-water"></i><br>Peribahasa' },
+        { tipe: 'bs', teks: 'Fungsi sintaksis dari kalimat "Anak-anak itu sedang bermain di taman" adalah subjek. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-child"></i><br>Subjek' },
+        { tipe: 'bs', teks: 'Penjelasan atau ilustrasi yang dimasukkan dalam teks untuk memperjelas maksud kalimat utama disebut paragraf penjelas. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-paragraph"></i><br>Paragraf' },
+        { tipe: 'bs', teks: 'Kata eksperimen dalam kutipan bacaan bermakna percobaan. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-microscope"></i><br>Eksperimen' },
+        { tipe: 'bs', teks: 'Teks laporan percobaan bertujuan untuk menghibur pembaca. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: false, gambar: '<i class="fas fa-chart-bar"></i><br>Laporan' },
+        { tipe: 'bs', teks: 'Konjungsi "karena" termasuk konjungsi sebab-akibat. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-link"></i><br>Konjungsi' },
+        { tipe: 'bs', teks: 'Fabel adalah cerita yang tokoh utamanya manusia. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: false, gambar: '<i class="fas fa-dog"></i><br>Fabel' },
+        { tipe: 'bs', teks: 'Kata "di" pada "dirumah" penulisannya harus dipisah. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-home"></i><br>Kata depan' },
+    ];
+
+    // ====================  DATA SOAL MATEMATIKA (30 soal unik dari berbagai sumber) ====================
+    const soalMat = [
+        // Soal 1-10: Pilihan Ganda (PG)
+        { tipe: 'pg', teks: 'Hasil dari (-12) : 3 + (-8) x (-5) adalah …\nA. -44\nB. -36\nC. 36\nD. 44', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'D', gambar: '<i class="fas fa-calculator"></i><br>Operasi hitung' },
+        { tipe: 'pg', teks: 'Luas taman pak Ahmad 300 m². 1/3 bagian ditanami bunga mawar, ¼ bagian ditanami bunga melati, 1/5 bagian ditanami bunga anyelir, dan sisanya dibuat kolam. Luas kolam adalah … m²\nA. 45\nB. 55\nC. 65\nD. 75', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'C', gambar: '<i class="fas fa-tree"></i><br>Taman' },
+        { tipe: 'pg', teks: 'Pada try out matematika, skor untuk jawaban benar adalah 2, jawaban salah adalah -1, dan tidak dijawab adalah 0. Sukirman berhasil menjawab benar 29 soal dan tidak menjawab 5 soal dari 40 soal yang diberikan. Skor yang diperoleh Sukirman adalah …\nA. 23\nB. 24\nC. 52\nD. 53', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'D', gambar: '<i class="fas fa-trophy"></i><br>Skor' },
+        { tipe: 'pg', teks: 'Jika √9^5 ditulis menjadi bilangan berpangkat dengan bilangan pokok 3 adalah …\nA. 3^(2/5)\nB. 3^(5/2)\nC. 3^(5/3)\nD. 3^(3/5)', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'B', gambar: '<i class="fas fa-square-root-alt"></i><br>Pangkat' },
+        { tipe: 'pg', teks: 'Hasil dari √32 − √2 + √128 adalah …\nA. 5√2\nB. 7√2\nC. 9√2\nD. 11√2', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'D', gambar: '<i class="fas fa-square-root-alt"></i><br>Akar' },
+        { tipe: 'pg', teks: 'Jono menabung uang sebesar Rp 1.600.000,00 di bank. Setelah 9 bulan uangnya menjadi Rp 1.672.000,00. Persentase bunga pertahunnya adalah … %\nA. 6\nB. 7\nC. 8\nD. 9', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'A', gambar: '<i class="fas fa-piggy-bank"></i><br>Tabungan' },
+        { tipe: 'pg', teks: 'Harga pembelian sebuah roti adalah Rp 5.000,00. Roti tersebut dijual dengan keuntungan 15%. Harga penjualan 100 buah roti adalah …\nA. Rp 425.000,00\nB. Rp 450.000,00\nC. Rp 500.000,00\nD. Rp 575.000,00', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'D', gambar: '<i class="fas fa-bread-slice"></i><br>Roti' },
+        { tipe: 'pg', teks: 'Suku ke-8 dari barisan 243, 81, 27, 9, … adalah …\nA. 1/27\nB. 1/9\nC. 1/3\nD. 3', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'A', gambar: '<i class="fas fa-chart-line"></i><br>Barisan' },
+        { tipe: 'pg', teks: 'Suku ke-55 dari barisan bilangan 7, 15, 23, 31, 39, … adalah …\nA. 439\nB. 447\nC. 488\nD. 496', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'A', gambar: '<i class="fas fa-chart-line"></i><br>Deret' },
+        { tipe: 'pg', teks: 'Hasil dari (2a – 2)² adalah …\nA. 4a² – 4a – 4\nB. 4a² + 4a + 4\nC. 4a² – 8a + 4\nD. 4a² – 8a – 4', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: 'C', gambar: '<i class="fas fa-times"></i><br>Aljabar' },
+        // Soal 11-20: Pilihan Ganda Kompleks (PGK)
+        { tipe: 'pgk', teks: 'Bentuk paling sederhana dari (2x² – 5x – 12) / (4x² – 9) adalah …\nA. (x+4)/(2x-3)\nB. (x-4)/(2x-3)\nC. (x+4)/(2x+9)\nD. (x-4)/(2x-9)', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['B'], gambar: '<i class="fas fa-divide"></i><br>Pecahan' },
+        { tipe: 'pgk', teks: 'Penyelesaian dari 2(3x – 6) ≥ 3(x + 5) adalah …\nA. x ≥ 1/3\nB. x ≤ 1\nC. x ≤ 6\nD. x ≥ 9', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['D'], gambar: '<i class="fas fa-less-than-equal"></i><br>Pertidaksamaan' },
+        { tipe: 'pgk', teks: 'Jika 2x + 7 = 5x – 5 maka nilai x – 1 adalah…\nA. 3\nB. 4\nC. 5\nD. 7', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['A'], gambar: '<i class="fas fa-times"></i><br>Persamaan' },
+        { tipe: 'pgk', teks: 'Di kelas 9A terdapat 36 siswa. Setelah didata terdapat 7 orang gemar IPA, 9 orang gemar matematika, dan 5 orang gemar keduanya. Banyak siswa yang tidak gemar keduanya adalah…\nA. 25 orang\nB. 26 orang\nC. 27 orang\nD. 28 orang', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['A'], gambar: '<i class="fas fa-users"></i><br>Himpunan' },
+        { tipe: 'pgk', teks: 'Dari suatu kelas terdapat 25 siswa suka membaca dan 30 siswa suka mengarang. Jika 12 orang siswa suka membaca dan mengarang, banyak siswa dalam kelas tersebut adalah…\nA. 37 orang\nB. 43 orang\nC. 55 orang\nD. 67 orang', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['B'], gambar: '<i class="fas fa-book-reader"></i><br>Hobi' },
+        { tipe: 'pgk', teks: 'Rumus sebuah fungsi adalah f(x) = -2x² – 3. Nilai f(-3) adalah…\nA. -21\nB. -18\nC. 15\nD. 3', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['A'], gambar: '<i class="fas fa-chart-line"></i><br>Fungsi' },
+        { tipe: 'pgk', teks: 'Rumus sebuah fungsi adalah f(x) = 3x – 6. Jika nilai f(x) = 15 maka x adalah…\nA. 9\nB. 7\nC. 5\nD. 4', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['B'], gambar: '<i class="fas fa-chart-line"></i><br>Fungsi' },
+        { tipe: 'pgk', teks: 'Gradien garis yang melalui titik (-3,6) dan (1,4) adalah…\nA. -1\nB. -1/2\nC. 1/2\nD. 1', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['B'], gambar: '<i class="fas fa-chart-line"></i><br>Gradien' },
+        { tipe: 'pgk', teks: 'Persamaan garis melalui titik (-3,2) dan sejajar dengan garis 2x + 3y = 6 adalah…\nA. 2x + 3y = -8\nB. 2x + 3y = 0\nC. 2x – 3y = -4\nD. 2x – 3y = 0', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['B'], gambar: '<i class="fas fa-chart-line"></i><br>Garis' },
+        { tipe: 'pgk', teks: 'Panjang bayangan tiang bendera yang tingginya 5 m adalah 8 m. Pada saat yang sama, sebuah pohon mempunyai bayangan 20 m. Tinggi pohon tersebut adalah … m\nA. 10,0\nB. 12,5\nC. 15,5\nD. 32,0', opsi: [{teks:'A',nilai:'A'},{teks:'B',nilai:'B'},{teks:'C',nilai:'C'},{teks:'D',nilai:'D'}], kunci: ['B'], gambar: '<i class="fas fa-tree"></i><br>Kesebangunan' },
+        // Soal 21-30: Benar/Salah (BS)
+        { tipe: 'bs', teks: 'Luas seluruh permukaan tabung yang berdiameter 14 cm dan tinggi 20 cm adalah 1.188 cm² (π = 22/7). (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: false, gambar: '<i class="fas fa-cylinder"></i><br>Tabung' },
+        { tipe: 'bs', teks: 'Data nilai: 4,5,6,7,8 dengan frekuensi 2,7,5,4,2. Banyak siswa yang mendapat nilai lebih dari rata-rata adalah 11 orang. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-chart-bar"></i><br>Statistika' },
+        { tipe: 'bs', teks: 'Pada olimpiade Matematika ditentukan: jawaban benar skor 2, salah skor -1, tidak dijawab 0. Jika dari 100 soal, seorang anak menjawab benar 76 soal dan 10 soal tidak dijawab, skornya adalah 138. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-trophy"></i><br>Olimpiade' },
+        { tipe: 'bs', teks: 'Seorang petani mempunyai sawah 40,5 ha. 4/5 bagian telah terjual, dan 1/2 bagian dari sisanya dibagikan kepada adiknya. Luas sawah yang tersisa adalah 4,05 ha. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-tractor"></i><br>Sawah' },
+        { tipe: 'bs', teks: 'Urutan pecahan dari yang terbesar ke terkecil: 5/11, 37%, 0,28, 4/15. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-sort-amount-down"></i><br>Urutan' },
+        { tipe: 'bs', teks: 'Sebuah panti asuhan memiliki beras cukup untuk 20 anak selama 15 hari. Jika penghuni bertambah 5 orang, beras akan habis dalam 12 hari. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-utensils"></i><br>Perbandingan' },
+        { tipe: 'bs', teks: 'Sebuah asrama memiliki 30 orang, persediaan makanan habis 8 hari. Jika tambah 10 orang, makanan habis dalam 6 hari. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-home"></i><br>Asrama' },
+        { tipe: 'bs', teks: 'Hasil dari (3⁻³ × 3⁻²)⁻¹ adalah 243. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-exclamation"></i><br>Pangkat negatif' },
+        { tipe: 'bs', teks: 'Dalam suatu permainan: menang nilai 3, kalah -2, seri -1. Suatu regu bermain 47 kali, 21 menang, 3 seri. Nilai yang diperoleh adalah 60. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: true, gambar: '<i class="fas fa-gamepad"></i><br>Permainan' },
+        { tipe: 'bs', teks: 'Afif menabung Rp 2.000.000 dengan bunga 8% per tahun. Setelah 9 bulan uangnya menjadi Rp 2.160.000. (Benar/Salah)', opsi: [{teks:'Benar',nilai:true},{teks:'Salah',nilai:false}], kunci: false, gambar: '<i class="fas fa-piggy-bank"></i><br>Bunga' },
+    ];
+
+    // ====================  LOGIN & TOKEN ====================
+    const loginPage = document.getElementById('loginPage');
+    const homePage = document.getElementById('homePage');
+    const tokenDisplay = document.getElementById('tokenDisplay');
+    const tokenInput = document.getElementById('tokenInput');
+    const namaInput = document.getElementById('namaInput');
+    const btnLogin = document.getElementById('btnLogin');
+    const loginError = document.getElementById('loginError');
+    const namaDisplay = document.getElementById('namaDisplay');
+    const indoUser = document.getElementById('indoUser');
+    const matUser = document.getElementById('matUser');
+
+    function generateToken() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let token = '';
+        for (let i = 0; i < 6; i++) {
+            token += chars[Math.floor(Math.random() * chars.length)];
+        }
+        return token;
+    }
+
+    let currentToken = generateToken();
+    tokenDisplay.textContent = currentToken;
+
+    const tglSelect = document.getElementById('tgl');
+    const blnSelect = document.getElementById('bln');
+    const thnSelect = document.getElementById('thn');
+
+    for (let i = 1; i <= 31; i++) {
+        let option = document.createElement('option');
+        option.value = i;
+        option.textContent = i;
+        tglSelect.appendChild(option);
+    }
+    for (let i = 1; i <= 12; i++) {
+        let option = document.createElement('option');
+        option.value = i;
+        option.textContent = i;
+        blnSelect.appendChild(option);
+    }
+    for (let i = 1980; i <= 2010; i++) {
+        let option = document.createElement('option');
+        option.value = i;
+        option.textContent = i;
+        thnSelect.appendChild(option);
+    }
+
+    btnLogin.addEventListener('click', () => {
+        const inputToken = tokenInput.value.trim().toUpperCase();
+        const nama = namaInput.value.trim();
+        const gender = document.querySelector('input[name="gender"]:checked')?.value;
+        const tgl = tglSelect.value;
+        const bln = blnSelect.value;
+        const thn = thnSelect.value;
+
+        if (inputToken === '') {
+            loginError.textContent = 'Token harus diisi.';
+            return;
+        }
+        if (nama === '') {
+            loginError.textContent = 'Nama harus diisi.';
+            return;
+        }
+        if (!gender) {
+            loginError.textContent = 'Pilih jenis kelamin.';
+            return;
+        }
+        if (!tgl || !bln || !thn) {
+            loginError.textContent = 'Tanggal lahir harus lengkap.';
+            return;
+        }
+        if (inputToken !== currentToken) {
+            loginError.textContent = 'Token salah. Silakan coba lagi.';
+            return;
+        }
+
+        const userData = { nama, gender, tgl, bln, thn };
+        localStorage.setItem('userData', JSON.stringify(userData));
+
+        loginError.textContent = '';
+        namaDisplay.textContent = nama;
+        indoUser.textContent = `${nama} (${gender}) - ${tgl}/${bln}/${thn}`;
+        matUser.textContent = `${nama} (${gender}) - ${tgl}/${bln}/${thn}`;
+
+        loginPage.style.display = 'none';
+        homePage.style.display = 'block';
+    });
+
+    // ====================  STATE UJIAN ====================
+    let isLocked = false;
+    let currentMapel = null;
+    let jawabanIndo = new Array(30).fill(null);
+    let jawabanMat = new Array(30).fill(null);
+    let currentExitKey = '';
+    let selectedMapel = null;
+    let pendingSubmitMapel = null;
+
+    let timerInterval = null;
+    let waktuTersisa = 90 * 60;
+    const timerIndo = document.getElementById('indoTimer');
+    const timerMat = document.getElementById('matTimer');
+
+    const modalSiap = document.getElementById('modalSiap');
+    const modalSelesai = document.getElementById('modalSelesai');
+    const btnMulaiUjian = document.getElementById('btnMulaiUjian');
+    const btnBatalSelesai = document.getElementById('batalSelesai');
+    const btnKonfirmasiSelesai = document.getElementById('konfirmasiSelesai');
+    const indoPage = document.getElementById('indoPage');
+    const matPage = document.getElementById('matPage');
+    const btnIndo = document.getElementById('btnIndo');
+    const btnMat = document.getElementById('btnMat');
+    const submitIndo = document.getElementById('submitIndo');
+    const submitMat = document.getElementById('submitMat');
+    const indoSoalContainer = document.getElementById('indoSoalContainer');
+    const matSoalContainer = document.getElementById('matSoalContainer');
+    const indoHasilDiv = document.getElementById('indoHasil');
+    const matHasilDiv = document.getElementById('matHasil');
+
+    if (sessionStorage.getItem('examActive')) {
+        jawabanIndo.fill(null);
+        jawabanMat.fill(null);
+        sessionStorage.removeItem('examActive');
+    }
+
+    function setLock(lock) {
+        isLocked = lock;
+        if (lock) {
+            window.onbeforeunload = (e) => {
+                e.preventDefault();
+                e.returnValue = '⚠️ Ujian masih berlangsung! Gunakan KEY untuk keluar.';
+                return '⚠️ Ujian masih berlangsung! Gunakan KEY untuk keluar.';
+            };
+            history.pushState(null, null, location.href);
+            window.addEventListener('popstate', preventBack);
+        } else {
+            window.onbeforeunload = null;
+            window.removeEventListener('popstate', preventBack);
+        }
+    }
+
+    function preventBack() {
+        if (isLocked) {
+            history.pushState(null, null, location.href);
+            alert('🚫 Tombol back diblokir!');
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (!isLocked) return;
+        const key = e.key;
+        const ctrl = e.ctrlKey;
+        const shift = e.shiftKey;
+        const alt = e.altKey;
+        const blocked = [
+            key === 'F12',
+            ctrl && shift && (key === 'I' || key === 'J' || key === 'C'),
+            ctrl && key === 'U',
+            key === 'F5',
+            ctrl && (key === 'r' || key === 'R'),
+            ctrl && shift && (key === 'r' || key === 'R'),
+            ctrl && (key === 'w' || key === 'W'),
+            ctrl && (key === 'f4' || key === 'F4'),
+            alt && (key === 'F4'),
+            ctrl && (key === 't' || key === 'T' || key === 'n' || key === 'N'),
+            ctrl && (key === 'p' || key === 'P'),
+            ctrl && (key === 's' || key === 'S'),
+            alt && (key === 'ArrowLeft' || key === 'ArrowRight'),
+            key === 'PrintScreen'
+        ];
+        if (blocked.includes(true)) {
+            e.preventDefault();
+            alert('🔒 Akses ditolak!');
+            return false;
+        }
+        if (ctrl || alt) {
+            e.preventDefault();
+            alert('🔒 Tombol kombinasi diblokir.');
+            return false;
+        }
+    });
+
+    document.addEventListener('contextmenu', (e) => { if (isLocked) e.preventDefault(); });
+    document.addEventListener('copy', (e) => { if (isLocked) e.preventDefault(); });
+    document.addEventListener('paste', (e) => { if (isLocked) e.preventDefault(); });
+
+    setInterval(() => {
+        if (isLocked) {
+            const widthThreshold = window.outerWidth - window.innerWidth > 200;
+            const heightThreshold = window.outerHeight - window.innerHeight > 200;
+            if (widthThreshold || heightThreshold) {
+                alert('🔒 DevTools terdeteksi!');
+                document.body.innerHTML = '<h1 style="color:red;padding:50px;">Akses ditutup.</h1>';
+            }
+        }
+    }, 1000);
+
+    document.addEventListener('visibilitychange', () => {
+        if (isLocked && document.hidden) {
+            alert('⚠️ Anda meninggalkan tab ujian!');
+        }
+    });
+
+    function openFullscreen() {
+        let elem = document.documentElement;
+        if (elem.requestFullscreen) elem.requestFullscreen();
+        else if (elem.webkitRequestFullscreen) elem.webkitRequestFullscreen();
+        else if (elem.msRequestFullscreen) elem.msRequestFullscreen();
+    }
+
+    function exitFullscreen() {
+        if (document.exitFullscreen) document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        else if (document.msExitFullscreen) document.msExitFullscreen();
+    }
+
+    function formatWaktu(detik) {
+        let jam = Math.floor(detik / 3600);
+        let menit = Math.floor((detik % 3600) / 60);
+        let det = detik % 60;
+        return `${jam.toString().padStart(2,'0')}:${menit.toString().padStart(2,'0')}:${det.toString().padStart(2,'0')}`;
+    }
+
+    function mulaiTimer(mapel) {
+        if (timerInterval) clearInterval(timerInterval);
+        waktuTersisa = 90 * 60;
+        const timerElement = (mapel === 'indo') ? timerIndo : timerMat;
+        timerElement.textContent = formatWaktu(waktuTersisa);
+
+        timerInterval = setInterval(() => {
+            if (waktuTersisa <= 0) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                if (mapel === 'indo') paksaSubmit('indo');
+                else paksaSubmit('mat');
+                return;
+            }
+            waktuTersisa--;
+            timerElement.textContent = formatWaktu(waktuTersisa);
+        }, 1000);
+    }
+
+    function hentikanTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    function paksaSubmit(mapel) {
+        if (mapel === 'indo') {
+            submitIndo.style.display = 'none';
+            tampilkanHasil('indo', indoHasilDiv, soalIndo, jawabanIndo);
+        } else {
+            submitMat.style.display = 'none';
+            tampilkanHasil('mat', matHasilDiv, soalMat, jawabanMat);
+        }
+    }
+
+    function renderSoal(container, mapel, soalArray, jawabanArray) {
+        let html = '';
+        soalArray.forEach((soal, idx) => {
+            const nomor = idx + 1;
+            let tipeLabel = soal.tipe === 'pg' ? 'Pilihan Ganda' : (soal.tipe === 'pgk' ? 'PG Kompleks' : 'Benar/Salah');
+            html += `<div class="soal-card" data-nomor="${idx}" data-tipe="${soal.tipe}">`;
+            html += `<div class="soal-header"><div class="soal-nomor">${nomor}</div><div class="soal-tipe">${tipeLabel}</div></div>`;
+            if (soal.gambar) html += `<div class="soal-gambar">${soal.gambar}</div>`;
+            html += `<div class="soal-teks">${soal.teks}</div>`;
+            html += `<div class="opsi">`;
+
+            soal.opsi.forEach((opt, optIdx) => {
+                const inputType = (soal.tipe === 'pgk') ? 'checkbox' : 'radio';
+                const name = `opt_${mapel}_${idx}`;
+                let checked = false;
+                if (jawabanArray[idx] !== null) {
+                    if (soal.tipe === 'pgk') checked = jawabanArray[idx].includes(opt.nilai);
+                    else if (soal.tipe === 'pg') checked = (jawabanArray[idx] === opt.nilai);
+                    else checked = (jawabanArray[idx] === opt.nilai);
+                }
+                html += `<div class="opsi-item"><input type="${inputType}" name="${name}" value="${opt.nilai}" id="${name}_${optIdx}" ${checked ? 'checked' : ''}><label for="${name}_${optIdx}">${opt.teks}</label></div>`;
+            });
+            html += `</div></div>`;
+        });
+        container.innerHTML = html;
+
+        container.querySelectorAll('.soal-card').forEach((item) => {
+            const nomor = parseInt(item.dataset.nomor);
+            const tipe = item.dataset.tipe;
+            const opsiDiv = item.querySelector('.opsi');
+            opsiDiv.addEventListener('change', (e) => {
+                if (tipe === 'pgk') {
+                    const checkedValues = [];
+                    opsiDiv.querySelectorAll('input[type=checkbox]:checked').forEach(cb => checkedValues.push(cb.value));
+                    if (mapel === 'indo') jawabanIndo[nomor] = checkedValues;
+                    else jawabanMat[nomor] = checkedValues;
+                } else {
+                    const selected = opsiDiv.querySelector('input[type=radio]:checked');
+                    if (selected) {
+                        const nilai = selected.value;
+                        if (tipe === 'bs') {
+                            if (mapel === 'indo') jawabanIndo[nomor] = (nilai === 'true');
+                            else jawabanMat[nomor] = (nilai === 'true');
+                        } else {
+                            if (mapel === 'indo') jawabanIndo[nomor] = nilai;
+                            else jawabanMat[nomor] = nilai;
+                        }
+                    }
+                }
+            });
+        });
+    }
+
+    function hitungSkor(soalArray, jawabanArray) {
+        let benar = 0;
+        for (let i = 0; i < soalArray.length; i++) {
+            const soal = soalArray[i];
+            const jawab = jawabanArray[i];
+            if (jawab === null) continue;
+            if (soal.tipe === 'pg') {
+                if (jawab === soal.kunci) benar++;
+            } else if (soal.tipe === 'pgk') {
+                const kunciSet = new Set(soal.kunci);
+                const jawabSet = new Set(jawab);
+                if (kunciSet.size === jawabSet.size && [...kunciSet].every(k => jawabSet.has(k))) benar++;
+            } else {
+                if (jawab === soal.kunci) benar++;
+            }
+        }
+        return benar;
+    }
+
+    function tampilkanHasil(mapel, hasilDiv, soalArray, jawabanArray) {
+        hentikanTimer();
+        const skor = hitungSkor(soalArray, jawabanArray);
+        const totalSoal = soalArray.length;
+        const persen = (skor / totalSoal * 100).toFixed(2);
+        const randomKey = 'HANZZ-' + Math.random().toString(36).substring(2,10).toUpperCase();
+        currentExitKey = randomKey;
+
+        sessionStorage.removeItem('examActive');
+
+        let html = `
+            <div class="nilai-box">Skor: ${skor}/${totalSoal} (${persen}%)</div>
+            <div class="key-area">
+                <div style="font-size:1.3rem;">🔑 KELUAR KEY</div>
+                <div class="key-string">${randomKey}</div>
+                <button class="copyKeyBtn" style="background:#2563eb; color:white; border:none; padding:12px 30px; border-radius:40px; margin-top:10px; cursor:pointer;">📋 Salin Key</button>
+            </div>
+            <div class="exit-form">
+                <input type="text" id="exitKeyInput" placeholder="masukkan key keluar">
+                <button id="exitBtn">🚪 KELUAR UJIAN</button>
+            </div>
+            <div class="peringatan">⚠️ Key salah tidak bisa keluar</div>
+        `;
+        hasilDiv.innerHTML = html;
+        hasilDiv.style.display = 'block';
+
+        document.querySelectorAll(`#${mapel}Page .opsi input`).forEach(inp => inp.disabled = true);
+
+        hasilDiv.querySelector('.copyKeyBtn').addEventListener('click', () => {
+            navigator.clipboard.writeText(randomKey).then(() => alert('Key disalin!'));
+        });
+
+        const exitBtn = hasilDiv.querySelector('#exitBtn');
+        const exitInput = hasilDiv.querySelector('#exitKeyInput');
+        exitBtn.addEventListener('click', () => {
+            if (exitInput.value.trim() === currentExitKey) {
+                alert('✅ Key benar. Kembali ke home.');
+                exitFullscreen();
+                setLock(false);
+                currentMapel = null;
+                jawabanIndo.fill(null);
+                jawabanMat.fill(null);
+                homePage.style.display = 'block';
+                indoPage.style.display = 'none';
+                matPage.style.display = 'none';
+                indoHasilDiv.innerHTML = '';
+                matHasilDiv.innerHTML = '';
+                indoHasilDiv.style.display = 'none';
+                matHasilDiv.style.display = 'none';
+                submitIndo.style.display = 'block';
+                submitMat.style.display = 'block';
+                renderSoal(indoSoalContainer, 'indo', soalIndo, jawabanIndo);
+                renderSoal(matSoalContainer, 'mat', soalMat, jawabanMat);
+                timerIndo.textContent = '01:30:00';
+                timerMat.textContent = '01:30:00';
+            } else {
+                alert('❌ Key salah!');
+            }
+        });
+    }
+
+    btnIndo.addEventListener('click', () => {
+        selectedMapel = 'indo';
+        modalSiap.classList.add('active');
+    });
+
+    btnMat.addEventListener('click', () => {
+        selectedMapel = 'mat';
+        modalSiap.classList.add('active');
+    });
+
+    btnMulaiUjian.addEventListener('click', () => {
+        modalSiap.classList.remove('active');
+        openFullscreen();
+
+        homePage.style.display = 'none';
+        if (selectedMapel === 'indo') {
+            indoPage.style.display = 'block';
+            matPage.style.display = 'none';
+            currentMapel = 'indo';
+            renderSoal(indoSoalContainer, 'indo', soalIndo, jawabanIndo);
+            mulaiTimer('indo');
+        } else {
+            indoPage.style.display = 'none';
+            matPage.style.display = 'block';
+            currentMapel = 'mat';
+            renderSoal(matSoalContainer, 'mat', soalMat, jawabanMat);
+            mulaiTimer('mat');
+        }
+
+        sessionStorage.setItem('examActive', currentMapel);
+        setLock(true);
+    });
+
+    function showModalSelesai(mapel) {
+        pendingSubmitMapel = mapel;
+        modalSelesai.classList.add('active');
+    }
+
+    btnBatalSelesai.addEventListener('click', () => {
+        modalSelesai.classList.remove('active');
+        pendingSubmitMapel = null;
+    });
+
+    btnKonfirmasiSelesai.addEventListener('click', () => {
+        modalSelesai.classList.remove('active');
+        if (pendingSubmitMapel === 'indo') {
+            submitIndo.style.display = 'none';
+            hentikanTimer();
+            tampilkanHasil('indo', indoHasilDiv, soalIndo, jawabanIndo);
+        } else if (pendingSubmitMapel === 'mat') {
+            submitMat.style.display = 'none';
+            hentikanTimer();
+            tampilkanHasil('mat', matHasilDiv, soalMat, jawabanMat);
+        }
+        pendingSubmitMapel = null;
+    });
+
+    submitIndo.addEventListener('click', () => {
+        if (currentMapel !== 'indo') return;
+        showModalSelesai('indo');
+    });
+
+    submitMat.addEventListener('click', () => {
+        if (currentMapel !== 'mat') return;
+        showModalSelesai('mat');
+    });
+
+    // Render awal soal
+    renderSoal(indoSoalContainer, 'indo', soalIndo, jawabanIndo);
+    renderSoal(matSoalContainer, 'mat', soalMat, jawabanMat);
+})();
+</script>
+</body>
+</html>
